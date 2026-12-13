@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Reply Filter</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/mark.svg" width="40" height="40" alt="">
+    <div>
+      <h1>Reply Filter</h1>
+      <div id="status" role="status">Loading list…</div>
+    </div>
+    <button id="toggle" role="switch" aria-label="Filter listed accounts on X" aria-checked="true" disabled></button>
+  </header>
+  <main>
+    <div class="summary">
+      <strong id="count">—</strong>
+      Accounts on the list
+      <svg viewBox="0 0 155 108" aria-hidden="true">
+        <g fill="none" stroke="#9589f4" stroke-linecap="round" stroke-width="1.6">
+          <path stroke-dasharray="4 5" d="M-1 94C31 96 63 77 52 66S22 87 56 85Q84 84 96 56"/>
+          <path d="M42 25v8m-4-4h8m87 43v6m-3-3h6"/>
+        </g>
+        <circle cx="65" cy="12" r="2" fill="#b9afff"/>
+        <circle cx="24" cy="57" r="2.5" fill="#c6bdff"/>
+        <path d="M59 44 135 18 105 81 90 55Z" fill="#7464f9"/>
+        <path d="M90 55 135 18 105 81Z" fill="#5a49e8"/>
+        <path d="M82 52 135 18 90 58 81 70Z" fill="#fff"/>
+        <path d="M81 70 90 58 95 64Z" fill="#3624ab"/>
+      </svg>
+    </div>
+    <div id="error" hidden>
+      <span></span>
+      <button id="retry">Retry</button>
+    </div>
+    <div class="detail">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 4v6h-6M3 20v-6h6M3 9a9.3 9.3 0 0 1 15-4l3 5M21 15a9.3 9.3 0 0 1-15 4l-3-5"/>
+      </svg>
+      Daily update
+      <time id="updated">Pending</time>
+    </div>
+    <div class="detail">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/>
+      </svg>
+      Source
+      <a href="https://blockedforaireply.com/" target="_blank" rel="noopener noreferrer">
+        Blocked for AI Reply
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

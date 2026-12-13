@@ -1,0 +1,12 @@
+{
+  "name": "reply-filter",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/background.test.cjs",
+    "test:browser": "node --test tests/browser.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.60.0"
+  }
+}

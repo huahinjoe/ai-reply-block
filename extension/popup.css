@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#17182b, #f8f8ff);
+  --muted: light-dark(#616577, #afb2c8);
+  --accent: light-dark(#5847e8, #b4aaff);
+  --line: light-dark(#ebebf3, #313242);
+}
+body {
+  width: 316px;
+  margin: 0;
+  padding: 20px 20px 10px;
+  background: light-dark(#fff, #191925);
+  color: var(--ink);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+header, .detail, a, #error:not([hidden]) { display: flex; align-items: center; }
+header { gap: 11px; }
+h1 { margin: 0; font-size: 18px; letter-spacing: -.5px; }
+#status { font-size: 13px; color: var(--muted); }
+#status::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin: 0 6px 1px 0;
+  background: #989aaa;
+}
+#status.active::before { background: #10b981; }
+button { border: 0; cursor: pointer; margin-left: auto; font: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+#toggle {
+  background: #989aaa;
+  width: 44px;
+  padding: 3px;
+  border-radius: 20px;
+}
+#toggle::after {
+  content: "";
+  display: block;
+  background: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #15122833;
+}
+#toggle[aria-checked=true] { background: #5847e8; }
+#toggle[aria-checked=true]::after { transform: translateX(18px); }
+@media (prefers-reduced-motion: no-preference) {
+  #toggle::after { transition: transform .16s ease; }
+}
+.summary {
+  position: relative;
+  margin: 19px 0 7px;
+  padding: 18px;
+  background: light-dark(#f1f0ff, #2b2848);
+  border-radius: 16px;
+  color: light-dark(#504b78, #d2cff4);
+  font-size: 13px;
+  font-weight: 500;
+}
+.summary strong {
+  display: block;
+  color: light-dark(#322788, #eeeaff);
+  font-size: 36px;
+  letter-spacing: -1.5px;
+  line-height: 1.25;
+}
+.summary svg { position: absolute; height: 100%; top: 0; right: 0; }
+.detail { gap: 8px; padding: 13px 1px; color: var(--muted); font-size: 13px; }
+.detail + .detail { border-top: 1px solid var(--line); }
+.detail svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+time, a { margin-left: auto; color: var(--ink); font-weight: 500; }
+a { gap: 5px; text-decoration: none; color: var(--accent); }
+a:hover { text-decoration: underline; }
+a svg { width: 12px !important; height: 12px !important; }
+#error { gap: 12px; font-size: 13px; padding: 10px 0; }
+#retry { background: transparent; color: var(--accent); font-weight: 600; }

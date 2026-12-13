@@ -1,0 +1,8 @@
+[data-reply-filter] {
+  display: none !important;
+}
+
+/* Give X's virtualized timeline a measurable row so it can reposition later posts. */
+[data-testid="cellInnerDiv"]:has([data-reply-filter="row"]) {
+  min-height: 1px !important;
+}
